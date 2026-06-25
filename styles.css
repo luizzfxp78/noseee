@@ -1,0 +1,2863 @@
+/* =========================================================
+   VARIABLES PRINCIPALES
+   Cambia aquí colores, sombras y tamaños base.
+========================================================= */
+:root {
+  --wine: #641122;
+  --wine-dark: #3b0712;
+  --red: #9f1b32;
+  --deep-red: #6d0f20;
+  --cream: #fff4df;
+  --cream-soft: #fff9ef;
+  --gold: #d8a83f;
+  --rose: #ff9db5;
+  --pink-soft: #ffd6de;
+  --paper: #fffaf0;
+  --text: #321018;
+  --shadow: 0 18px 45px rgba(35, 0, 10, 0.35);
+  --soft-shadow: 0 12px 28px rgba(35, 0, 10, 0.22);
+  --script: "Great Vibes", "Dancing Script", cursive;
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "Poppins", Arial, sans-serif;
+}
+
+/* =========================================================
+   RESET Y BASE
+========================================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--wine-dark);
+  color: var(--cream);
+  font-family: var(--sans);
+  overflow-x: hidden;
+}
+
+button {
+  border: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.screen {
+  width: 100%;
+  min-height: 100vh;
+  display: none;
+  position: relative;
+  overflow: hidden;
+  padding: 32px;
+}
+
+.screen.active {
+  display: flex;
+  animation: screenFade 0.8s ease both;
+}
+
+@keyframes screenFade {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =========================================================
+   DECORACIONES GLOBALES
+========================================================= */
+.floating-decor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  overflow: hidden;
+}
+
+.float-heart {
+  position: absolute;
+  bottom: -40px;
+  color: rgba(255, 214, 222, 0.78);
+  font-size: 20px;
+  animation: floatUp linear forwards;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.18));
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-115vh) translateX(var(--drift)) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* =========================================================
+   1. PANTALLA INICIAL
+========================================================= */
+.start-screen {
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 157, 181, 0.28), transparent 28%),
+    radial-gradient(circle at 80% 80%, rgba(216, 168, 63, 0.18), transparent 30%),
+    var(--cream);
+  color: var(--text);
+}
+
+.cream-card {
+  width: min(920px, 94vw);
+  min-height: min(680px, 88vh);
+  border: clamp(10px, 2vw, 18px) solid var(--red);
+  border-radius: 28px;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.45), rgba(255,244,223,0.2)),
+    var(--cream);
+  box-shadow: var(--shadow);
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 26px;
+  padding: 48px 22px;
+}
+
+.main-title,
+.hero-title,
+.script-title {
+  font-family: var(--script);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.main-title {
+  position: absolute;
+  top: 28px;
+  font-size: clamp(3rem, 9vw, 7rem);
+  color: var(--deep-red);
+  text-shadow: 0 4px 0 rgba(216, 168, 63, 0.14);
+}
+
+.line-art {
+  position: absolute;
+  color: var(--red);
+  opacity: 0.75;
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  animation: gentleFloat 4s ease-in-out infinite;
+}
+
+.balloon-one { top: 20%; left: 9%; animation-delay: 0.3s; }
+.balloon-two { top: 15%; right: 12%; animation-delay: 0.7s; }
+.gift-one { bottom: 15%; left: 12%; animation-delay: 1.1s; }
+.heart-one { bottom: 18%; right: 13%; animation-delay: 1.6s; }
+.heart-two { top: 50%; right: 7%; animation-delay: 2s; }
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-12px) rotate(4deg); }
+}
+
+.envelope-wrap {
+  margin-top: 84px;
+  perspective: 900px;
+}
+
+.envelope {
+  width: clamp(240px, 48vw, 390px);
+  height: clamp(155px, 30vw, 245px);
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.7s ease;
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #b82139, #781126);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.letter-peek {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 22%;
+  height: 72%;
+  background: var(--paper);
+  border-radius: 8px 8px 2px 2px;
+  transform: translateY(40px);
+  transition: transform 0.9s ease 0.25s;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+}
+
+.letter-peek::before {
+  content: "Happy Birthday ♥";
+  position: absolute;
+  top: 22px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--script);
+  font-size: clamp(1.7rem, 4vw, 3rem);
+  color: var(--deep-red);
+}
+
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #cf2b45, #861326);
+  clip-path: polygon(0 0, 50% 58%, 100% 0);
+  transform-origin: top center;
+  transition: transform 0.9s ease;
+  z-index: 3;
+  border-radius: 8px;
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(35deg, transparent 49%, rgba(255,255,255,0.12) 50%, transparent 51%),
+    linear-gradient(-35deg, transparent 49%, rgba(255,255,255,0.12) 50%, transparent 51%),
+    linear-gradient(155deg, #9f1b32, #6d0f20);
+  clip-path: polygon(0 100%, 0 22%, 50% 64%, 100% 22%, 100% 100%);
+  z-index: 4;
+  border-radius: 8px;
+}
+
+.wax-seal {
+  width: clamp(58px, 11vw, 82px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 28%, #f8d878 0 8%, transparent 9%),
+    radial-gradient(circle, #d8a83f, #ad7822);
+  color: var(--deep-red);
+  font-size: clamp(1.5rem, 4vw, 2.4rem);
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  box-shadow:
+    inset 0 4px 8px rgba(255,255,255,0.22),
+    inset 0 -8px 12px rgba(66, 30, 0, 0.24),
+    0 10px 22px rgba(35, 0, 10, 0.28);
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.wax-seal:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  filter: brightness(1.08);
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(178deg);
+}
+
+.envelope.open .letter-peek {
+  transform: translateY(-86px);
+}
+
+.envelope.open {
+  transform: translateY(-8px);
+}
+
+.hint-text {
+  color: var(--deep-red);
+  font-family: var(--serif);
+  font-size: clamp(1rem, 2.5vw, 1.35rem);
+  font-weight: 600;
+}
+
+/* =========================================================
+   FONDOS CON FOTO / PLACEHOLDER
+   Cambia las rutas en JS o sustituye estas imágenes.
+========================================================= */
+.photo-bg {
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(rgba(65, 0, 17, 0.42), rgba(65, 0, 17, 0.62)),
+    url("img/background.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.photo-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 35% 25%, rgba(255, 157, 181, 0.28), transparent 32%),
+    radial-gradient(circle at 70% 75%, rgba(216, 168, 63, 0.18), transparent 26%),
+    linear-gradient(135deg, #2a0610, #8d1930);
+  z-index: -2;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.red-overlay {
+  background: rgba(82, 0, 19, 0.55);
+  backdrop-filter: blur(1px);
+}
+
+.soft-red-overlay {
+  background: rgba(82, 0, 19, 0.46);
+}
+
+/* =========================================================
+   2. PANTALLA DE SALUDO
+========================================================= */
+.greeting-screen {
+  text-align: center;
+}
+
+.hero-content,
+.final-content {
+  position: relative;
+  z-index: 2;
+  width: min(900px, 92vw);
+  padding: 32px;
+}
+
+.date-text {
+  color: var(--gold);
+  font-family: var(--serif);
+  letter-spacing: 5px;
+  font-size: clamp(1rem, 2.6vw, 1.35rem);
+  margin-bottom: 8px;
+}
+
+.hero-title {
+  color: var(--cream);
+  font-size: clamp(4rem, 12vw, 9rem);
+  line-height: 0.95;
+  text-shadow: 0 8px 26px rgba(0,0,0,0.42);
+}
+
+.hero-subtitle,
+.final-content p {
+  margin: 24px auto;
+  max-width: 720px;
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 2.6vw, 1.5rem);
+  color: var(--cream-soft);
+}
+
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: rgba(255, 244, 223, 0.14);
+  color: var(--cream);
+  border: 1px solid rgba(255, 244, 223, 0.55);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.18);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.text-button:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 244, 223, 0.24);
+}
+
+.sparkles span {
+  position: absolute;
+  z-index: 1;
+  width: 7px;
+  height: 7px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 18px var(--gold);
+  animation: sparkle 2.5s ease-in-out infinite;
+}
+
+.sparkles span:nth-child(1) { top: 18%; left: 22%; animation-delay: .2s; }
+.sparkles span:nth-child(2) { top: 28%; right: 18%; animation-delay: .8s; }
+.sparkles span:nth-child(3) { bottom: 26%; left: 15%; animation-delay: 1.2s; }
+.sparkles span:nth-child(4) { bottom: 18%; right: 28%; animation-delay: 1.6s; }
+.sparkles span:nth-child(5) { top: 52%; right: 9%; animation-delay: 2s; }
+
+@keyframes sparkle {
+  0%, 100% { opacity: .2; transform: scale(.8); }
+  50% { opacity: 1; transform: scale(1.8); }
+}
+
+/* =========================================================
+   3. MENÚ DE REGALOS
+========================================================= */
+.wine-screen {
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255, 157, 181, 0.15), transparent 28%),
+    radial-gradient(circle at 80% 90%, rgba(216, 168, 63, 0.12), transparent 30%),
+    linear-gradient(135deg, var(--wine), var(--wine-dark));
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 42px;
+  position: relative;
+  z-index: 2;
+}
+
+.script-title {
+  color: var(--cream);
+  font-size: clamp(3.2rem, 8vw, 6.5rem);
+  line-height: 1;
+  text-shadow: 0 6px 20px rgba(0,0,0,0.22);
+}
+
+.soft-subtitle {
+  margin-top: 10px;
+  color: rgba(255, 244, 223, 0.82);
+  font-family: var(--serif);
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
+}
+
+.gift-grid {
+  width: min(980px, 94vw);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(18px, 3vw, 34px);
+  position: relative;
+  z-index: 2;
+}
+
+.gift-option {
+  min-height: 240px;
+  border-radius: 28px;
+  background:
+    linear-gradient(145deg, rgba(255, 244, 223, 0.96), rgba(255, 214, 222, 0.9));
+  color: var(--deep-red);
+  box-shadow: var(--soft-shadow);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 16px;
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+  font-weight: 700;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, filter 0.28s ease;
+}
+
+.gift-option:hover {
+  transform: translateY(-10px) scale(1.035);
+  box-shadow: 0 24px 48px rgba(25, 0, 8, 0.42);
+  filter: brightness(1.03);
+}
+
+.gift-icon {
+  display: grid;
+  place-items: center;
+  width: 116px;
+  height: 116px;
+  font-size: 4.7rem;
+}
+
+.mini-envelope {
+  position: relative;
+  width: 104px;
+  height: 70px;
+  background: linear-gradient(145deg, #b51f38, #701022);
+  border-radius: 8px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.16);
+}
+
+.mini-envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 50% 55%, 100% 0);
+  background: #d32e49;
+  border-radius: 8px;
+}
+
+.mini-envelope::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 100%, 0 25%, 50% 62%, 100% 25%, 100% 100%);
+  background: #8f162b;
+  border-radius: 8px;
+}
+
+.mini-seal {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--gold);
+  transform: translateY(8px);
+  box-shadow: inset 0 -4px 8px rgba(50, 10, 0, 0.2);
+}
+
+.extra-menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 34px;
+  position: relative;
+  z-index: 2;
+}
+
+.small-nav {
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(255, 244, 223, 0.12);
+  color: var(--cream);
+  border: 1px solid rgba(255, 244, 223, 0.32);
+  transition: transform .25s ease, background .25s ease;
+}
+
+.small-nav:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 244, 223, 0.22);
+}
+
+/* =========================================================
+   BOTÓN VOLVER
+========================================================= */
+.back-btn {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  z-index: 5;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: rgba(255, 244, 223, 0.16);
+  color: var(--cream);
+  border: 1px solid rgba(255, 244, 223, 0.38);
+  backdrop-filter: blur(10px);
+  transition: transform .25s ease, background .25s ease;
+}
+
+.back-btn:hover {
+  transform: translateX(-3px);
+  background: rgba(255, 244, 223, 0.26);
+}
+
+.dark-back {
+  color: var(--deep-red);
+  background: rgba(255, 244, 223, 0.8);
+  border-color: rgba(109, 15, 32, 0.2);
+}
+
+/* =========================================================
+   4. MESSAGE
+========================================================= */
+.decorated-screen::before,
+.decorated-screen::after {
+  content: "♥ ♡ ♥ ♡ ♥";
+  position: absolute;
+  color: rgba(255, 214, 222, 0.14);
+  font-size: clamp(4rem, 12vw, 10rem);
+  letter-spacing: 18px;
+  pointer-events: none;
+}
+
+.decorated-screen::before {
+  top: 8%;
+  left: -5%;
+  transform: rotate(-14deg);
+}
+
+.decorated-screen::after {
+  bottom: 7%;
+  right: -6%;
+  transform: rotate(16deg);
+}
+
+.message-layout {
+  width: min(1120px, 94vw);
+  min-height: 620px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  gap: 28px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.paper-letter {
+  background:
+    linear-gradient(rgba(255,255,255,0.55), rgba(255,255,255,0)),
+    var(--paper);
+  color: var(--text);
+  padding: clamp(28px, 4vw, 54px);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  transform: rotate(-2deg);
+  position: relative;
+  min-height: 520px;
+  font-family: var(--serif);
+}
+
+.paper-letter::before {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border: 1px solid rgba(109, 15, 32, 0.18);
+  border-radius: 14px;
+  pointer-events: none;
+}
+
+.letter-title {
+  font-family: var(--script);
+  font-size: clamp(3rem, 7vw, 5.6rem);
+  color: var(--deep-red);
+  line-height: 1;
+  margin-bottom: 18px;
+}
+
+.paper-letter p {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(1rem, 2vw, 1.13rem);
+  line-height: 1.85;
+  margin-bottom: 18px;
+}
+
+.letter-sign {
+  font-family: var(--script);
+  color: var(--red);
+  font-size: clamp(2rem, 5vw, 3rem) !important;
+  text-align: right;
+}
+
+.open-envelope-bg {
+  position: absolute;
+  left: -10px;
+  bottom: 20px;
+  width: 360px;
+  height: 220px;
+  background: linear-gradient(145deg, #8e172b, #4b0917);
+  opacity: 0.45;
+  border-radius: 16px;
+  transform: rotate(8deg);
+  filter: blur(0.2px);
+}
+
+.photo-strip {
+  display: grid;
+  gap: 14px;
+}
+
+.strip-photo {
+  background: var(--cream-soft);
+  padding: 9px 9px 26px;
+  border-radius: 8px;
+  box-shadow: var(--soft-shadow);
+  transform: rotate(var(--rotate));
+}
+
+.strip-photo img,
+.photo-placeholder {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(135deg, rgba(255, 157, 181, 0.45), rgba(216, 168, 63, 0.26)),
+    #f8dfe5;
+  color: var(--deep-red);
+  font-family: var(--serif);
+  font-weight: 700;
+}
+
+/* =========================================================
+   5. FLOWER
+========================================================= */
+.flower-screen {
+  text-align: center;
+}
+
+.flower-content {
+  width: min(1100px, 95vw);
+  position: relative;
+  z-index: 2;
+}
+
+.sunflower-bouquet {
+  width: 290px;
+  height: 340px;
+  position: relative;
+  margin: 20px auto 0;
+}
+
+.sunflower {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  animation: bouquetFloat 4s ease-in-out infinite;
+}
+
+.flower-a { left: 82px; top: 6px; z-index: 3; }
+.flower-b { left: 28px; top: 58px; transform: scale(.9); animation-delay: .5s; z-index: 2; }
+.flower-c { right: 26px; top: 62px; transform: scale(.92); animation-delay: 1s; z-index: 2; }
+
+.petals {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    conic-gradient(
+      from 8deg,
+      #ffcf33 0 8%, transparent 8% 12%,
+      #ffb700 12% 20%, transparent 20% 24%,
+      #ffd95d 24% 33%, transparent 33% 38%,
+      #ffba18 38% 47%, transparent 47% 52%,
+      #ffcf33 52% 61%, transparent 61% 66%,
+      #ffb700 66% 75%, transparent 75% 80%,
+      #ffd95d 80% 90%, transparent 90% 100%
+    );
+  animation: slowSpin 12s linear infinite;
+}
+
+.center {
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 35%, #8b5121, #4d2a13 65%);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: inset 0 0 0 6px rgba(255,255,255,0.06);
+}
+
+.stems {
+  position: absolute;
+  left: 50%;
+  bottom: 42px;
+  width: 18px;
+  height: 210px;
+  background: #315f2a;
+  border-radius: 99px;
+  transform: translateX(-50%);
+  box-shadow:
+    -42px 10px 0 -5px #3d7334,
+    42px 12px 0 -5px #3d7334;
+}
+
+.ribbon {
+  position: absolute;
+  left: 50%;
+  bottom: 45px;
+  transform: translateX(-50%);
+  width: 118px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border-radius: 50% 50% 45% 45%;
+  background: var(--red);
+  color: var(--gold);
+  font-size: 1.5rem;
+  box-shadow: var(--soft-shadow);
+}
+
+@keyframes slowSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bouquetFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+
+.affirmations {
+  margin: 38px auto 0;
+  width: min(960px, 94vw);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.affirmation-note {
+  min-height: 112px;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: var(--paper);
+  color: var(--text);
+  border-radius: 14px;
+  font-family: var(--serif);
+  box-shadow: var(--soft-shadow);
+  transform: translateY(24px) rotate(var(--rotate));
+  opacity: 0;
+}
+
+.affirmation-note.show {
+  animation: noteAppear .75s ease both;
+  animation-delay: var(--delay);
+}
+
+@keyframes noteAppear {
+  from {
+    opacity: 0;
+    transform: translateY(28px) rotate(var(--rotate)) scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--rotate)) scale(1);
+  }
+}
+
+/* =========================================================
+   6. CAKE
+========================================================= */
+.cake-screen {
+  text-align: center;
+}
+
+.cake-content {
+  position: relative;
+  z-index: 2;
+}
+
+.cake-area {
+  width: min(420px, 88vw);
+  height: 330px;
+  position: relative;
+  background: transparent;
+  margin: 24px auto 8px;
+  display: grid;
+  place-items: center;
+}
+
+.cake {
+  width: 270px;
+  height: 210px;
+  position: relative;
+  transform: translateY(34px);
+}
+
+.cake-plate {
+  position: absolute;
+  bottom: 26px;
+  width: 330px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 244, 223, 0.9);
+  box-shadow: 0 14px 28px rgba(0,0,0,0.22);
+}
+
+.cake-base,
+.cake-layer,
+.cake-top {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 270px;
+}
+
+.cake-base {
+  bottom: 20px;
+  height: 82px;
+  background: linear-gradient(#ffb8c8, #d84f73);
+  border-radius: 0 0 26px 26px;
+  box-shadow: var(--soft-shadow);
+}
+
+.cake-layer {
+  bottom: 93px;
+  height: 58px;
+  background: linear-gradient(#fff4df, #ffd6de);
+  border-radius: 18px 18px 8px 8px;
+}
+
+.cake-top {
+  bottom: 139px;
+  height: 38px;
+  background: #8b162b;
+  border-radius: 50%;
+  box-shadow: inset 0 -8px 0 rgba(255,255,255,0.13);
+}
+
+.candle {
+  position: absolute;
+  bottom: 172px;
+  width: 18px;
+  height: 58px;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      #fff4df 0 8px,
+      #e04364 8px 14px
+    );
+  border-radius: 7px;
+  z-index: 3;
+}
+
+.candle-one { left: 86px; }
+.candle-two { left: 126px; height: 68px; }
+.candle-three { right: 86px; }
+
+.flame {
+  position: absolute;
+  left: 50%;
+  top: -27px;
+  width: 18px;
+  height: 28px;
+  background: radial-gradient(circle at 50% 70%, #fff7a8 0 20%, #ffb300 42%, #ff6b00 70%);
+  border-radius: 50% 50% 45% 45%;
+  transform: translateX(-50%);
+  animation: flameFlicker .18s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 12px #ffcf33);
+}
+
+@keyframes flameFlicker {
+  from { transform: translateX(-50%) scale(1) rotate(-3deg); }
+  to { transform: translateX(-50%) scale(1.08) rotate(4deg); }
+}
+
+.wish-message {
+  min-height: 34px;
+  margin-top: 20px;
+  color: var(--cream);
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+}
+
+/* =========================================================
+   7. MEMORIES
+========================================================= */
+.memories-screen {
+  align-items: center;
+  justify-content: center;
+  background: #fff4df;
+  color: var(--text);
+}
+
+.picnic-texture {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(156, 24, 43, .18) 50%, transparent 50%),
+    linear-gradient(rgba(156, 24, 43, .18) 50%, transparent 50%);
+  background-size: 72px 72px;
+  opacity: .72;
+}
+
+.memory-board {
+  position: relative;
+  z-index: 2;
+  width: min(1120px, 94vw);
+  min-height: 700px;
+  border-radius: 30px;
+  background: rgba(255, 250, 240, 0.86);
+  box-shadow: var(--shadow);
+  padding: 42px 28px;
+  overflow: hidden;
+}
+
+.memory-title {
+  color: var(--deep-red);
+  text-align: center;
+}
+
+.memory-subtitle {
+  text-align: center;
+  color: var(--wine);
+  font-family: var(--serif);
+  margin-top: 6px;
+}
+
+.polaroid-collage {
+  position: relative;
+  min-height: 510px;
+  margin-top: 30px;
+}
+
+.polaroid {
+  position: absolute;
+  width: clamp(130px, 20vw, 220px);
+  background: var(--cream-soft);
+  padding: 10px 10px 36px;
+  border-radius: 8px;
+  box-shadow: var(--soft-shadow);
+  transform: rotate(var(--rotate));
+  transition: transform .28s ease, box-shadow .28s ease;
+}
+
+.polaroid:hover {
+  transform: rotate(var(--rotate)) scale(1.06);
+  box-shadow: 0 22px 44px rgba(35,0,10,.28);
+  z-index: 4;
+}
+
+.polaroid::before {
+  content: "";
+  position: absolute;
+  width: 72px;
+  height: 24px;
+  left: 50%;
+  top: -14px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(255, 214, 222, 0.72);
+  border: 1px solid rgba(109, 15, 32, .1);
+}
+
+.polaroid button {
+  width: 100%;
+  background: transparent;
+}
+
+.polaroid img,
+.polaroid .photo-placeholder {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.polaroid caption,
+.polaroid span.caption {
+  display: block;
+  margin-top: 10px;
+  color: var(--wine);
+  font-family: var(--script);
+  font-size: 1.6rem;
+  text-align: center;
+}
+
+.vertical-film {
+  position: absolute;
+  right: 28px;
+  top: 170px;
+  width: 112px;
+  padding: 10px;
+  border-radius: 18px;
+  background: #221016;
+  display: grid;
+  gap: 10px;
+  box-shadow: var(--shadow);
+}
+
+.film-shot {
+  aspect-ratio: 1 / 1;
+  background: var(--cream);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.film-shot img,
+.film-shot .photo-placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vinyl-small {
+  position: absolute;
+  left: 42px;
+  bottom: 42px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--red) 0 18%, #111 19% 58%, #222 59% 61%, #080808 62%);
+  box-shadow: var(--soft-shadow);
+}
+
+.paper-cut {
+  position: absolute;
+  background: var(--paper);
+  color: var(--deep-red);
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-family: var(--script);
+  font-size: 1.8rem;
+  box-shadow: var(--soft-shadow);
+}
+
+.paper-one {
+  top: 120px;
+  left: 54px;
+  transform: rotate(-12deg);
+}
+
+.paper-two {
+  right: 170px;
+  bottom: 70px;
+  transform: rotate(9deg);
+}
+
+/* =========================================================
+   MODAL DE FOTOS
+========================================================= */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(20, 0, 8, .82);
+  display: none;
+  place-items: center;
+  padding: 24px;
+}
+
+.modal.open {
+  display: grid;
+}
+
+.modal img {
+  max-width: min(900px, 94vw);
+  max-height: 86vh;
+  border: 12px solid var(--cream-soft);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  object-fit: contain;
+  background: var(--cream);
+}
+
+.modal-close {
+  position: absolute;
+  top: 18px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--deep-red);
+  font-size: 2rem;
+}
+
+/* =========================================================
+   8. MÚSICA
+========================================================= */
+.music-screen {
+  text-align: center;
+}
+
+.music-card {
+  width: min(980px, 94vw);
+  background: rgba(255, 244, 223, 0.1);
+  border: 1px solid rgba(255, 244, 223, 0.22);
+  border-radius: 32px;
+  box-shadow: var(--shadow);
+  padding: clamp(26px, 5vw, 54px);
+  position: relative;
+  z-index: 2;
+}
+
+.music-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 34px;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.album-cover {
+  width: min(330px, 72vw);
+  aspect-ratio: 1;
+  margin: auto;
+  border-radius: 20px;
+  background:
+    linear-gradient(rgba(70, 5, 20, .18), rgba(70, 5, 20, .18)),
+    url("img/song-cover.jpg"),
+    linear-gradient(135deg, #ffd6de, #d8a83f);
+  background-size: cover;
+  background-position: center;
+  display: grid;
+  place-items: center;
+  color: var(--deep-red);
+  font-family: var(--script);
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  box-shadow: var(--soft-shadow);
+  overflow: hidden;
+}
+
+.album-cover span {
+  background: rgba(255, 244, 223, .74);
+  padding: 8px 18px;
+  border-radius: 999px;
+}
+
+.vinyl-player {
+  display: grid;
+  place-items: center;
+  gap: 24px;
+}
+
+.vinyl-record {
+  width: min(310px, 70vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle, #151515 0 8px, #0a0a0a 9px 14px),
+    #111;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+.vinyl-record.playing {
+  animation: rotateVinyl 3s linear infinite;
+}
+
+.vinyl-center {
+  position: absolute;
+  inset: 36%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, var(--cream) 0 8%, transparent 9%),
+    radial-gradient(circle, var(--red), var(--wine));
+  border: 5px solid rgba(216, 168, 63, .85);
+}
+
+@keyframes rotateVinyl {
+  to { transform: rotate(360deg); }
+}
+
+.play-btn {
+  padding: 13px 32px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--wine-dark);
+  font-weight: 700;
+  box-shadow: var(--soft-shadow);
+  transition: transform .25s ease, filter .25s ease;
+}
+
+.play-btn:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.06);
+}
+
+.audio-note {
+  margin-top: 22px;
+  color: rgba(255, 244, 223, .78);
+  font-size: .95rem;
+}
+
+/* =========================================================
+   9. FINAL
+========================================================= */
+.final-screen {
+  text-align: center;
+}
+
+.final-content {
+  color: var(--cream);
+}
+
+.final-content p {
+  font-size: clamp(1.15rem, 2.8vw, 1.65rem);
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+@media (max-width: 880px) {
+  .screen {
+    padding: 22px;
+  }
+
+  .gift-grid,
+  .music-layout,
+  .message-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .gift-option {
+    min-height: 190px;
+  }
+
+  .photo-strip {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .message-layout {
+    padding-top: 64px;
+  }
+
+  .paper-letter {
+    transform: rotate(0);
+  }
+
+  .affirmations {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .vertical-film {
+    display: none;
+  }
+
+  .vinyl-small {
+    width: 96px;
+    height: 96px;
+  }
+
+  .paper-one,
+  .paper-two {
+    display: none;
+  }
+
+  .polaroid-collage {
+    min-height: 680px;
+  }
+}
+
+@media (max-width: 560px) {
+  .main-title {
+    top: 20px;
+  }
+
+  .cream-card {
+    min-height: 82vh;
+  }
+
+  .envelope-wrap {
+    margin-top: 76px;
+  }
+
+  .gift-grid {
+    gap: 16px;
+  }
+
+  .gift-option {
+    min-height: 160px;
+  }
+
+  .gift-icon {
+    width: 90px;
+    height: 90px;
+    font-size: 3.8rem;
+  }
+
+  .mini-envelope {
+    width: 84px;
+    height: 58px;
+  }
+
+  .affirmations {
+    grid-template-columns: 1fr;
+  }
+
+  .sunflower-bouquet {
+    transform: scale(.86);
+    margin-bottom: -18px;
+  }
+
+  .photo-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .strip-photo {
+    width: min(180px, 80vw);
+    margin: auto;
+  }
+
+  .polaroid {
+    width: 145px;
+  }
+
+  .polaroid-collage {
+    min-height: 760px;
+  }
+
+  .memory-board {
+    padding-inline: 16px;
+  }
+
+  .back-btn {
+    top: 14px;
+    left: 14px;
+  }
+}
+
+
+/* =========================================================
+   EXTRA: OPTIMIZACIÓN MOBILE FIRST
+   Esta sección hace que el sitio se vea mejor en celulares.
+   Puedes editarla sin tocar el diseño base.
+========================================================= */
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Usa 100dvh para evitar saltos por la barra del navegador móvil */
+.screen {
+  min-height: 100dvh;
+  padding: max(18px, env(safe-area-inset-top)) 16px max(22px, env(safe-area-inset-bottom));
+}
+
+/* Botones más cómodos para tocar */
+button,
+.text-button,
+.back-btn,
+.small-nav,
+.play-btn {
+  min-height: 44px;
+}
+
+/* Reduce elementos decorativos para que no estorben en celular */
+@media (max-width: 760px) {
+  .floating-decor {
+    opacity: 0.75;
+  }
+
+  .line-art {
+    opacity: 0.45;
+    font-size: 1.8rem;
+  }
+
+  .balloon-one { top: 16%; left: 6%; }
+  .balloon-two { top: 14%; right: 6%; }
+  .gift-one { bottom: 10%; left: 7%; }
+  .heart-one { bottom: 12%; right: 8%; }
+  .heart-two { display: none; }
+
+  /* Pantalla inicial más vertical */
+  .cream-card {
+    width: min(100%, 430px);
+    min-height: calc(100dvh - 36px);
+    border-width: 10px;
+    border-radius: 24px;
+    padding: 34px 16px;
+    gap: 18px;
+  }
+
+  .main-title {
+    position: relative;
+    top: auto;
+    font-size: clamp(3.4rem, 16vw, 5.2rem);
+    line-height: 0.92;
+    margin-bottom: 8px;
+  }
+
+  .envelope-wrap {
+    margin-top: 10px;
+  }
+
+  .envelope {
+    width: min(82vw, 310px);
+    height: min(52vw, 195px);
+  }
+
+  .wax-seal {
+    width: 68px;
+  }
+
+  .hint-text {
+    font-size: 1rem;
+  }
+
+  /* Saludo principal con texto legible en pantalla pequeña */
+  .hero-content,
+  .final-content {
+    width: 100%;
+    padding: 18px 10px;
+  }
+
+  .date-text {
+    letter-spacing: 3px;
+    font-size: 0.95rem;
+  }
+
+  .hero-title {
+    font-size: clamp(4.2rem, 20vw, 6.2rem);
+    line-height: 0.9;
+  }
+
+  .hero-subtitle,
+  .final-content p {
+    font-size: 1.06rem;
+    line-height: 1.65;
+    margin: 20px auto;
+  }
+
+  .text-button {
+    width: min(100%, 320px);
+    padding: 14px 20px;
+    font-weight: 600;
+  }
+
+  /* Menú de regalos en columna, ideal para scroll vertical */
+  .section-header {
+    margin-bottom: 22px;
+    padding-top: 22px;
+  }
+
+  .script-title {
+    font-size: clamp(3.4rem, 17vw, 5.4rem);
+  }
+
+  .soft-subtitle {
+    font-size: 1rem;
+  }
+
+  .gift-grid {
+    width: min(100%, 380px);
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .gift-option {
+    min-height: 118px;
+    grid-template-columns: 82px 1fr;
+    place-items: center;
+    align-content: center;
+    text-align: left;
+    padding: 14px 18px;
+    border-radius: 24px;
+    font-size: 1.35rem;
+  }
+
+  .gift-option:hover {
+    transform: none;
+  }
+
+  .gift-option:active {
+    transform: scale(0.97);
+  }
+
+  .gift-icon {
+    width: 74px;
+    height: 74px;
+    font-size: 3.2rem;
+  }
+
+  .mini-envelope {
+    width: 70px;
+    height: 48px;
+  }
+
+  .mini-seal {
+    width: 24px;
+    height: 24px;
+  }
+
+  .extra-menu {
+    width: min(100%, 380px);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .small-nav {
+    padding: 10px 8px;
+    font-size: 0.88rem;
+  }
+
+  /* Botón de regreso fijo y visible */
+  .back-btn {
+    position: fixed;
+    top: max(12px, env(safe-area-inset-top));
+    left: 12px;
+    z-index: 80;
+    padding: 10px 14px;
+    font-size: 0.92rem;
+  }
+
+  /* Carta más cómoda para leer en celular */
+  .message-layout {
+    width: 100%;
+    min-height: auto;
+    padding-top: 62px;
+    gap: 18px;
+  }
+
+  .paper-letter {
+    min-height: auto;
+    padding: 30px 20px;
+    border-radius: 18px;
+    transform: rotate(0deg);
+  }
+
+  .paper-letter::before {
+    inset: 10px;
+  }
+
+  .letter-title {
+    font-size: 3.8rem;
+    text-align: center;
+  }
+
+  .paper-letter p {
+    font-size: 0.98rem;
+    line-height: 1.75;
+    text-align: left;
+  }
+
+  .letter-sign {
+    text-align: center;
+  }
+
+  .open-envelope-bg {
+    display: none;
+  }
+
+  .photo-strip {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .strip-photo {
+    width: 100%;
+    padding: 7px 7px 18px;
+    transform: none !important;
+  }
+
+  /* Flor centrada y frases en tarjetas verticales */
+  .flower-content {
+    padding-top: 58px;
+  }
+
+  .sunflower-bouquet {
+    width: 245px;
+    height: 292px;
+    transform: scale(0.82);
+    transform-origin: center;
+    margin-top: -14px;
+    margin-bottom: -40px;
+  }
+
+  .affirmations {
+    width: min(100%, 390px);
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .affirmation-note {
+    min-height: 84px;
+    padding: 15px 18px;
+    font-size: 0.98rem;
+    transform: translateY(18px) rotate(0deg);
+  }
+
+  .affirmation-note.show {
+    animation-name: noteAppearMobile;
+  }
+
+  @keyframes noteAppearMobile {
+    from {
+      opacity: 0;
+      transform: translateY(18px) scale(.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* Pastel más compacto */
+  .cake-content {
+    padding-top: 54px;
+  }
+
+  .cake-area {
+    width: min(100%, 360px);
+    height: 285px;
+    margin-top: 10px;
+  }
+
+  .cake {
+    transform: translateY(26px) scale(0.9);
+  }
+
+  .cake-plate {
+    width: 285px;
+  }
+
+  .wish-message {
+    font-size: 1.05rem;
+    padding-inline: 12px;
+  }
+
+  /* Collage mobile: deja de ser absoluto y pasa a grid */
+  .memories-screen {
+    padding-inline: 12px;
+  }
+
+  .memory-board {
+    width: 100%;
+    min-height: auto;
+    padding: 70px 14px 28px;
+    border-radius: 24px;
+  }
+
+  .memory-title {
+    font-size: clamp(3.3rem, 16vw, 4.8rem);
+  }
+
+  .polaroid-collage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    min-height: auto;
+    margin-top: 24px;
+  }
+
+  .polaroid {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100%;
+    transform: rotate(var(--rotate));
+    padding: 8px 8px 28px;
+  }
+
+  .polaroid:hover {
+    transform: rotate(var(--rotate));
+  }
+
+  .polaroid:active {
+    transform: rotate(var(--rotate)) scale(0.97);
+  }
+
+  .polaroid span.caption {
+    font-size: 1.25rem;
+    margin-top: 6px;
+  }
+
+  .vertical-film,
+  .vinyl-small,
+  .paper-cut {
+    display: none;
+  }
+
+  /* Música en columna */
+  .music-card {
+    width: 100%;
+    padding: 70px 18px 28px;
+    border-radius: 24px;
+  }
+
+  .music-layout {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-top: 20px;
+  }
+
+  .album-cover {
+    width: min(78vw, 260px);
+    border-radius: 18px;
+  }
+
+  .album-cover span {
+    font-size: 2.4rem;
+  }
+
+  .vinyl-record {
+    width: min(72vw, 245px);
+  }
+
+  .play-btn {
+    width: min(100%, 260px);
+  }
+
+  .audio-note {
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  /* Modal cómodo en celular */
+  .modal {
+    padding: 16px;
+  }
+
+  .modal img {
+    max-width: 94vw;
+    max-height: 78dvh;
+    border-width: 8px;
+  }
+
+  .modal-close {
+    top: max(12px, env(safe-area-inset-top));
+    right: 12px;
+  }
+}
+
+/* Celulares muy pequeños */
+@media (max-width: 380px) {
+  .screen {
+    padding-inline: 12px;
+  }
+
+  .hero-title {
+    font-size: 3.8rem;
+  }
+
+  .script-title {
+    font-size: 3.2rem;
+  }
+
+  .gift-option {
+    min-height: 104px;
+    grid-template-columns: 68px 1fr;
+    font-size: 1.18rem;
+  }
+
+  .gift-icon {
+    width: 62px;
+    height: 62px;
+    font-size: 2.8rem;
+  }
+
+  .mini-envelope {
+    width: 60px;
+    height: 42px;
+  }
+
+  .paper-letter {
+    padding: 26px 16px;
+  }
+
+  .paper-letter p {
+    font-size: 0.94rem;
+  }
+
+  .polaroid-collage {
+    gap: 10px;
+  }
+}
+
+/* Orientación horizontal en celulares */
+@media (max-height: 520px) and (orientation: landscape) {
+  .screen {
+    min-height: 100dvh;
+    padding: 12px;
+  }
+
+  .cream-card {
+    min-height: calc(100dvh - 24px);
+    gap: 10px;
+  }
+
+  .main-title {
+    font-size: 3rem;
+  }
+
+  .envelope {
+    width: 230px;
+    height: 145px;
+  }
+
+  .hero-title {
+    font-size: 4rem;
+  }
+
+  .gift-grid {
+    grid-template-columns: repeat(3, 1fr);
+    width: min(900px, 96vw);
+  }
+
+  .gift-option {
+    grid-template-columns: 1fr;
+    min-height: 130px;
+    text-align: center;
+  }
+
+  .gift-icon {
+    width: 58px;
+    height: 58px;
+    font-size: 2.6rem;
+  }
+}
+
+
+/* =========================================================
+   PEONÍAS ANIMADAS
+   Reemplaza visualmente al girasol con un ramo de peonías.
+   La animación construye tallos, hojas, envoltura y pétalos.
+========================================================= */
+
+/* Ocultamos cualquier versión anterior del girasol si quedara en caché */
+.sunflower-bouquet,
+.sunflower,
+.petals,
+.center,
+.stems,
+.ribbon {
+  display: none !important;
+}
+
+.peony-bouquet {
+  width: 330px;
+  height: 380px;
+  position: relative;
+  margin: 8px auto 4px;
+  transform-origin: center bottom;
+  filter: drop-shadow(0 18px 20px rgba(20, 0, 8, 0.28));
+}
+
+/* Tallos */
+.peony-stems {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.stem {
+  position: absolute;
+  bottom: 72px;
+  left: 50%;
+  width: 10px;
+  height: 210px;
+  background: linear-gradient(#477b41, #234c24);
+  border-radius: 999px;
+  transform-origin: bottom center;
+  opacity: 0;
+  animation: stemGrow 0.9s ease forwards;
+}
+
+.stem-one {
+  transform: translateX(-50%) rotate(-17deg) scaleY(0);
+  animation-delay: 0.1s;
+}
+
+.stem-two {
+  height: 245px;
+  transform: translateX(-50%) rotate(0deg) scaleY(0);
+  animation-delay: 0.28s;
+}
+
+.stem-three {
+  transform: translateX(-50%) rotate(17deg) scaleY(0);
+  animation-delay: 0.46s;
+}
+
+@keyframes stemGrow {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) rotate(var(--stem-rotate, 0deg)) scaleY(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) rotate(var(--stem-rotate, 0deg)) scaleY(1);
+  }
+}
+
+.stem-one { --stem-rotate: -17deg; }
+.stem-two { --stem-rotate: 0deg; }
+.stem-three { --stem-rotate: 17deg; }
+
+/* Hojas */
+.leaf {
+  position: absolute;
+  width: 48px;
+  height: 26px;
+  background: radial-gradient(circle at 20% 50%, #77a85f, #2f6c33 72%);
+  border-radius: 100% 0 100% 0;
+  opacity: 0;
+  transform: scale(0) rotate(var(--leaf-rotate));
+  animation: leafPop 0.55s ease forwards;
+  box-shadow: inset 0 -4px 0 rgba(0,0,0,0.08);
+}
+
+.leaf-one {
+  left: 115px;
+  top: 205px;
+  --leaf-rotate: -28deg;
+  animation-delay: 0.85s;
+}
+
+.leaf-two {
+  right: 112px;
+  top: 184px;
+  --leaf-rotate: 142deg;
+  animation-delay: 1s;
+}
+
+.leaf-three {
+  left: 155px;
+  top: 245px;
+  --leaf-rotate: 18deg;
+  animation-delay: 1.15s;
+}
+
+@keyframes leafPop {
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(var(--leaf-rotate));
+  }
+}
+
+/* Envoltura del ramo */
+.bouquet-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  width: 150px;
+  height: 150px;
+  transform: translateX(-50%);
+  z-index: 4;
+}
+
+.wrap-left,
+.wrap-right {
+  position: absolute;
+  bottom: 0;
+  width: 92px;
+  height: 142px;
+  background: linear-gradient(145deg, #fff4df, #ffd6de);
+  border: 1px solid rgba(109, 15, 32, 0.12);
+  box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+  opacity: 0;
+  transform-origin: bottom center;
+  animation: paperFold 0.65s ease forwards;
+}
+
+.wrap-left {
+  left: 4px;
+  clip-path: polygon(0 18%, 100% 0, 82% 100%, 10% 100%);
+  transform: rotate(-12deg) scaleY(0.5);
+  animation-delay: 1.2s;
+}
+
+.wrap-right {
+  right: 4px;
+  clip-path: polygon(0 0, 100% 18%, 90% 100%, 18% 100%);
+  transform: rotate(12deg) scaleY(0.5);
+  animation-delay: 1.34s;
+}
+
+@keyframes paperFold {
+  to {
+    opacity: 1;
+    transform: rotate(var(--paper-rotate, 0deg)) scaleY(1);
+  }
+}
+
+.wrap-left { --paper-rotate: -12deg; }
+.wrap-right { --paper-rotate: 12deg; }
+
+.peony-ribbon {
+  position: absolute;
+  left: 50%;
+  bottom: 42px;
+  width: 118px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  transform: translateX(-50%) scale(0);
+  border-radius: 50% 50% 44% 44%;
+  background: linear-gradient(145deg, var(--red), var(--wine-dark));
+  color: var(--gold);
+  font-size: 1.4rem;
+  box-shadow: 0 10px 18px rgba(0,0,0,0.22);
+  opacity: 0;
+  animation: ribbonPop 0.5s ease forwards;
+  animation-delay: 1.7s;
+}
+
+@keyframes ribbonPop {
+  70% {
+    transform: translateX(-50%) scale(1.12);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+/* Flores de peonía */
+.peony {
+  position: absolute;
+  width: 138px;
+  height: 138px;
+  z-index: 3;
+  opacity: 0;
+  animation: flowerFloat 4.5s ease-in-out infinite;
+}
+
+.peony-one {
+  left: 94px;
+  top: 18px;
+  transform: scale(1.05);
+  animation-delay: 2.1s, 0s;
+}
+
+.peony-two {
+  left: 35px;
+  top: 88px;
+  transform: scale(0.88) rotate(-8deg);
+  animation-delay: 2.3s, 0.6s;
+}
+
+.peony-three {
+  right: 32px;
+  top: 90px;
+  transform: scale(0.9) rotate(9deg);
+  animation-delay: 2.5s, 1.1s;
+}
+
+.peony::before {
+  content: "";
+  position: absolute;
+  inset: 17px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.26), transparent 65%);
+  opacity: 0;
+  animation: peonyGlow 0.7s ease forwards;
+  animation-delay: 3.1s;
+}
+
+.peony .petal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 56px;
+  height: 74px;
+  border-radius: 70% 70% 45% 45%;
+  background:
+    radial-gradient(circle at 35% 22%, rgba(255,255,255,0.62), transparent 28%),
+    linear-gradient(155deg, #ffd1dc 0%, #ff8fac 58%, #b51f58 100%);
+  box-shadow:
+    inset -5px -8px 10px rgba(128, 8, 48, 0.16),
+    inset 5px 7px 10px rgba(255,255,255,0.2);
+  transform-origin: center bottom;
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(var(--distance)) scale(0.08);
+  animation: petalBuild 0.62s cubic-bezier(.2,.9,.25,1.35) forwards;
+  animation-delay: calc(1.85s + var(--petal-delay));
+}
+
+.peony-two .petal {
+  background:
+    radial-gradient(circle at 35% 22%, rgba(255,255,255,0.6), transparent 28%),
+    linear-gradient(155deg, #ffe0e8 0%, #ff9fba 58%, #c73767 100%);
+}
+
+.peony-three .petal {
+  background:
+    radial-gradient(circle at 35% 22%, rgba(255,255,255,0.58), transparent 28%),
+    linear-gradient(155deg, #ffc3d1 0%, #f7789c 58%, #a91446 100%);
+}
+
+.petal-1 { --angle: 0deg; --distance: -35px; --petal-delay: 0s; }
+.petal-2 { --angle: 45deg; --distance: -35px; --petal-delay: .08s; }
+.petal-3 { --angle: 90deg; --distance: -35px; --petal-delay: .16s; }
+.petal-4 { --angle: 135deg; --distance: -35px; --petal-delay: .24s; }
+.petal-5 { --angle: 180deg; --distance: -35px; --petal-delay: .32s; }
+.petal-6 { --angle: 225deg; --distance: -35px; --petal-delay: .40s; }
+.petal-7 { --angle: 270deg; --distance: -35px; --petal-delay: .48s; }
+.petal-8 { --angle: 315deg; --distance: -35px; --petal-delay: .56s; }
+
+.peony-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%) scale(0);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 45% 40%, #fff1b8 0 12%, transparent 13%),
+    radial-gradient(circle, #f7c557 0 38%, #9b5c2a 72%);
+  box-shadow:
+    inset 0 0 0 7px rgba(255,255,255,0.14),
+    0 4px 10px rgba(0,0,0,0.18);
+  opacity: 0;
+  animation: corePop 0.42s ease forwards;
+  animation-delay: 2.62s;
+}
+
+@keyframes petalBuild {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(0) scale(0.08);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(var(--distance)) scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(var(--distance)) scale(1);
+  }
+}
+
+@keyframes corePop {
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.14);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes peonyGlow {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes flowerFloat {
+  0%, 100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  50% {
+    opacity: 1;
+    translate: 0 -8px;
+  }
+}
+
+/* Clase usada por JavaScript para reiniciar la construcción al entrar a Flower */
+.peony-bouquet.rebuild * {
+  animation: none !important;
+}
+
+.peony-bouquet.rebuild {
+  opacity: 0.99;
+}
+
+/* Ajustes mobile de las peonías */
+@media (max-width: 760px) {
+  .peony-bouquet {
+    width: 300px;
+    height: 338px;
+    transform: scale(0.92);
+    margin-top: -10px;
+    margin-bottom: -18px;
+  }
+
+  .peony {
+    width: 124px;
+    height: 124px;
+  }
+
+  .peony-one {
+    left: 88px;
+    top: 10px;
+  }
+
+  .peony-two {
+    left: 40px;
+    top: 78px;
+  }
+
+  .peony-three {
+    right: 34px;
+    top: 80px;
+  }
+
+  .peony .petal {
+    width: 50px;
+    height: 66px;
+  }
+
+  .peony-core {
+    width: 38px;
+    height: 38px;
+  }
+
+  .stem {
+    height: 190px;
+    bottom: 68px;
+  }
+
+  .stem-two {
+    height: 220px;
+  }
+
+  .leaf-one {
+    left: 104px;
+    top: 184px;
+  }
+
+  .leaf-two {
+    right: 102px;
+    top: 168px;
+  }
+
+  .leaf-three {
+    left: 142px;
+    top: 222px;
+  }
+
+  .bouquet-wrap {
+    bottom: 16px;
+    transform: translateX(-50%) scale(0.92);
+  }
+
+  .flower-content .script-title {
+    margin-top: -4px;
+  }
+}
+
+@media (max-width: 380px) {
+  .peony-bouquet {
+    transform: scale(0.82);
+    margin-top: -26px;
+    margin-bottom: -38px;
+  }
+}
+
+
+/* =========================================================
+   AJUSTE FINAL: CENTROS AMARILLOS CENTRADOS EN CADA PEONÍA
+   Mantiene 3 flores. No aumenta el número de flores.
+   Cada flor tiene su propio centro amarillo y sus pétalos alineados.
+========================================================= */
+
+/* Ramo más ordenado para evitar que parezca que hay flores extra */
+.peony-bouquet {
+  width: 330px;
+  height: 382px;
+}
+
+/* Ubicación exacta de las 3 peonías */
+.peony-one {
+  left: 96px !important;
+  top: 18px !important;
+  width: 138px;
+  height: 138px;
+  transform: scale(1.02) !important;
+  z-index: 5;
+}
+
+.peony-two {
+  left: 42px !important;
+  top: 98px !important;
+  width: 132px;
+  height: 132px;
+  transform: scale(0.94) rotate(-7deg) !important;
+  z-index: 4;
+}
+
+.peony-three {
+  right: 42px !important;
+  top: 98px !important;
+  width: 132px;
+  height: 132px;
+  transform: scale(0.94) rotate(7deg) !important;
+  z-index: 4;
+}
+
+/* Evita que la animación cambie la posición del contenedor de la flor */
+.peony {
+  opacity: 1;
+  animation: peonyContainerAppear 0.45s ease both, peonySoftFloat 4.8s ease-in-out infinite;
+  animation-delay: 1.7s, 3.2s;
+  transform-origin: center center;
+}
+
+.peony-two {
+  animation-delay: 1.9s, 3.4s;
+}
+
+.peony-three {
+  animation-delay: 2.1s, 3.6s;
+}
+
+@keyframes peonyContainerAppear {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes peonySoftFloat {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -5px;
+  }
+}
+
+/* Pétalos alineados alrededor del centro real de cada flor */
+.peony .petal {
+  left: 50% !important;
+  top: 50% !important;
+  width: 52px;
+  height: 70px;
+  transform-origin: 50% 86%;
+  transform:
+    translate(-50%, -86%)
+    rotate(var(--angle))
+    translateY(-26px)
+    scale(0.05);
+  animation: centeredPetalBuild 0.62s cubic-bezier(.2,.9,.25,1.28) forwards;
+  animation-delay: calc(1.9s + var(--petal-delay));
+}
+
+/* Pétalos interiores para que se lea como peonía y no como flores separadas */
+.peony .petal-2,
+.peony .petal-4,
+.peony .petal-6,
+.peony .petal-8 {
+  width: 46px;
+  height: 62px;
+  filter: brightness(1.04);
+}
+
+.peony .petal-1,
+.peony .petal-3,
+.peony .petal-5,
+.peony .petal-7 {
+  width: 56px;
+  height: 74px;
+}
+
+/* Ángulos limpios para que cada pétalo pertenezca a su centro */
+.petal-1 { --angle: 0deg; --petal-delay: 0s; }
+.petal-2 { --angle: 45deg; --petal-delay: .07s; }
+.petal-3 { --angle: 90deg; --petal-delay: .14s; }
+.petal-4 { --angle: 135deg; --petal-delay: .21s; }
+.petal-5 { --angle: 180deg; --petal-delay: .28s; }
+.petal-6 { --angle: 225deg; --petal-delay: .35s; }
+.petal-7 { --angle: 270deg; --petal-delay: .42s; }
+.petal-8 { --angle: 315deg; --petal-delay: .49s; }
+
+@keyframes centeredPetalBuild {
+  0% {
+    opacity: 0;
+    transform:
+      translate(-50%, -86%)
+      rotate(var(--angle))
+      translateY(0)
+      scale(0.05);
+  }
+  72% {
+    opacity: 1;
+    transform:
+      translate(-50%, -86%)
+      rotate(var(--angle))
+      translateY(-26px)
+      scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform:
+      translate(-50%, -86%)
+      rotate(var(--angle))
+      translateY(-26px)
+      scale(1);
+  }
+}
+
+/* Centro amarillo fijo: siempre queda encima y en el centro exacto */
+.peony-core {
+  left: 50% !important;
+  top: 50% !important;
+  width: 42px;
+  height: 42px;
+  z-index: 20;
+  transform: translate(-50%, -50%) scale(0);
+  animation: centeredCorePop 0.42s ease forwards;
+  animation-delay: 2.55s;
+  pointer-events: none;
+}
+
+.peony-two .peony-core,
+.peony-three .peony-core {
+  width: 40px;
+  height: 40px;
+}
+
+@keyframes centeredCorePop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.13);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Ajuste de tallos para que cada flor tenga su tallo visual debajo */
+.stem-one {
+  left: 45%;
+  bottom: 74px;
+  height: 205px;
+  --stem-rotate: -18deg;
+}
+
+.stem-two {
+  left: 50%;
+  bottom: 74px;
+  height: 244px;
+  --stem-rotate: 0deg;
+}
+
+.stem-three {
+  left: 55%;
+  bottom: 74px;
+  height: 205px;
+  --stem-rotate: 18deg;
+}
+
+/* En celular mantiene la misma estructura centrada */
+@media (max-width: 760px) {
+  .peony-bouquet {
+    width: 300px;
+    height: 346px;
+    transform: scale(0.9);
+    margin-top: -12px;
+    margin-bottom: -22px;
+  }
+
+  .peony-one {
+    left: 88px !important;
+    top: 12px !important;
+    width: 124px;
+    height: 124px;
+  }
+
+  .peony-two {
+    left: 42px !important;
+    top: 90px !important;
+    width: 116px;
+    height: 116px;
+  }
+
+  .peony-three {
+    right: 42px !important;
+    top: 90px !important;
+    width: 116px;
+    height: 116px;
+  }
+
+  .peony .petal {
+    width: 46px;
+    height: 62px;
+    transform:
+      translate(-50%, -86%)
+      rotate(var(--angle))
+      translateY(-23px)
+      scale(0.05);
+  }
+
+  .peony .petal-2,
+  .peony .petal-4,
+  .peony .petal-6,
+  .peony .petal-8 {
+    width: 40px;
+    height: 56px;
+  }
+
+  .peony .petal-1,
+  .peony .petal-3,
+  .peony .petal-5,
+  .peony .petal-7 {
+    width: 50px;
+    height: 66px;
+  }
+
+  .peony-core {
+    width: 36px;
+    height: 36px;
+  }
+
+  .peony-two .peony-core,
+  .peony-three .peony-core {
+    width: 34px;
+    height: 34px;
+  }
+
+  @keyframes centeredPetalBuild {
+    0% {
+      opacity: 0;
+      transform:
+        translate(-50%, -86%)
+        rotate(var(--angle))
+        translateY(0)
+        scale(0.05);
+    }
+    72% {
+      opacity: 1;
+      transform:
+        translate(-50%, -86%)
+        rotate(var(--angle))
+        translateY(-23px)
+        scale(1.08);
+    }
+    100% {
+      opacity: 1;
+      transform:
+        translate(-50%, -86%)
+        rotate(var(--angle))
+        translateY(-23px)
+        scale(1);
+    }
+  }
+}
+
+@media (max-width: 380px) {
+  .peony-bouquet {
+    transform: scale(0.8);
+    margin-top: -28px;
+    margin-bottom: -42px;
+  }
+}
+
+
+/* =========================================================
+   MEMORIES: CARRUSEL VERTICAL DE FOTOS
+   Reemplaza la tira fija de 4 fotos por un carrusel infinito.
+   Para agregar más fotos, edita CONFIG.carouselPhotos en script.js.
+========================================================= */
+
+.vertical-memory-carousel {
+  position: absolute;
+  right: 24px;
+  top: 150px;
+  width: 132px;
+  z-index: 6;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+
+.carousel-title {
+  width: 100%;
+  padding: 7px 8px;
+  border-radius: 999px;
+  background: rgba(255, 244, 223, 0.86);
+  color: var(--deep-red);
+  font-family: var(--script);
+  font-size: 1.35rem;
+  text-align: center;
+  box-shadow: 0 8px 16px rgba(35, 0, 10, 0.18);
+  text-transform: lowercase;
+}
+
+/* Sobrescribe la tira fija anterior */
+.vertical-memory-carousel .vertical-film {
+  position: relative !important;
+  right: auto !important;
+  top: auto !important;
+  width: 118px !important;
+  height: 430px;
+  padding: 10px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #291018, #110509);
+  display: block !important;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+/* Desvanecidos arriba y abajo para sensación de carrusel */
+.vertical-memory-carousel .vertical-film::before,
+.vertical-memory-carousel .vertical-film::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 58px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.vertical-memory-carousel .vertical-film::before {
+  top: 0;
+  background: linear-gradient(#291018 12%, transparent);
+}
+
+.vertical-memory-carousel .vertical-film::after {
+  bottom: 0;
+  background: linear-gradient(transparent, #110509 88%);
+}
+
+.film-track {
+  display: grid;
+  gap: 10px;
+  animation: verticalCarousel 24s linear infinite;
+  will-change: transform;
+}
+
+.vertical-memory-carousel:hover .film-track {
+  animation-play-state: paused;
+}
+
+.film-shot {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 4px solid var(--cream-soft);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--cream-soft);
+  box-shadow: 0 8px 14px rgba(0,0,0,0.22);
+  transition: transform 0.22s ease, filter 0.22s ease;
+}
+
+.film-shot:hover {
+  transform: scale(1.06);
+  filter: brightness(1.06);
+}
+
+.film-shot:active {
+  transform: scale(0.96);
+}
+
+.film-shot img,
+.film-shot .photo-placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(135deg, rgba(255, 157, 181, 0.48), rgba(216, 168, 63, 0.26)),
+    #f8dfe5;
+  color: var(--deep-red);
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+/*
+  El carrusel recorre la mitad del track porque las fotos están duplicadas
+  desde JavaScript. Así el movimiento se repite sin corte brusco.
+*/
+@keyframes verticalCarousel {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+/* Deja espacio al carrusel en la derecha */
+@media (min-width: 881px) {
+  .polaroid-collage {
+    margin-right: 150px;
+  }
+}
+
+/* Tablet: carrusel más compacto */
+@media (max-width: 880px) and (min-width: 761px) {
+  .vertical-memory-carousel {
+    right: 18px;
+    top: 150px;
+    width: 116px;
+  }
+
+  .vertical-memory-carousel .vertical-film {
+    width: 104px !important;
+    height: 360px;
+  }
+
+  .carousel-title {
+    font-size: 1.18rem;
+  }
+
+  .polaroid-collage {
+    margin-right: 126px;
+  }
+}
+
+/* Celular: el carrusel aparece debajo del collage, centrado y táctil */
+@media (max-width: 760px) {
+  .vertical-memory-carousel {
+    position: relative;
+    right: auto;
+    top: auto;
+    width: min(100%, 360px);
+    margin: 24px auto 0;
+    z-index: 4;
+    display: grid !important;
+  }
+
+  .vertical-memory-carousel .vertical-film {
+    width: min(100%, 330px) !important;
+    height: 270px;
+    padding: 10px;
+    border-radius: 20px;
+  }
+
+  .film-track {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    animation: verticalCarouselMobile 18s linear infinite;
+  }
+
+  .film-shot {
+    min-height: 112px;
+  }
+
+  .carousel-title {
+    width: auto;
+    padding-inline: 18px;
+    font-size: 1.45rem;
+  }
+
+  .polaroid-collage {
+    margin-right: 0;
+  }
+
+  @keyframes verticalCarouselMobile {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-50%);
+    }
+  }
+}
+
+/* Celulares pequeños */
+@media (max-width: 380px) {
+  .vertical-memory-carousel .vertical-film {
+    height: 245px;
+  }
+
+  .film-shot {
+    min-height: 98px;
+  }
+}

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#641122" />
+  <title>Happy Birthday Gift</title>
+
+  <!-- Google Fonts: puedes cambiarlas si deseas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Great+Vibes&family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Capas decorativas globales -->
+  <div id="floatingDecor" class="floating-decor" aria-hidden="true"></div>
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================
+       1. PANTALLA INICIAL
+  ========================================================== -->
+  <section id="startScreen" class="screen start-screen active">
+    <div class="cream-card">
+      <div class="line-art balloon-one">♡</div>
+      <div class="line-art balloon-two">🎈</div>
+      <div class="line-art gift-one">🎁</div>
+      <div class="line-art heart-one">♥</div>
+      <div class="line-art heart-two">♡</div>
+
+      <h1 class="main-title">Happy Birthday!</h1>
+
+      <div class="envelope-wrap" id="envelopeWrap">
+        <div class="envelope">
+          <div class="envelope-back"></div>
+          <div class="letter-peek"></div>
+          <div class="envelope-flap"></div>
+          <div class="envelope-front"></div>
+          <button class="wax-seal" id="openSeal" aria-label="Open the birthday envelope">♥</button>
+        </div>
+      </div>
+
+      <p class="hint-text">Click the seal to open</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. PANTALLA PRINCIPAL DE SALUDO
+  ========================================================== -->
+  <section id="greetingScreen" class="screen greeting-screen photo-bg">
+    <div class="overlay red-overlay"></div>
+
+    <div class="sparkles" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="hero-content">
+      <p class="date-text" data-person-date>04-14-05</p>
+      <h2 class="hero-title">Happy Birthday <span data-person-name>Name</span>!</h2>
+      <p class="hero-subtitle">I hope this little gift will make you happy 💌</p>
+      <button class="text-button" data-go="menuScreen">Click here to continue</button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. MENÚ DE REGALOS
+  ========================================================== -->
+  <section id="menuScreen" class="screen wine-screen">
+    <div class="section-header">
+      <h2 class="script-title">These are for you</h2>
+      <p class="soft-subtitle">Tap one little gift</p>
+    </div>
+
+    <div class="gift-grid">
+      <button class="gift-option" data-go="messageScreen">
+        <span class="gift-icon envelope-icon">
+          <span class="mini-envelope"></span>
+          <span class="mini-seal"></span>
+        </span>
+        <span>Message</span>
+      </button>
+
+      <button class="gift-option" data-go="flowerScreen">
+        <span class="gift-icon flower-icon">💐</span>
+        <span>Flower</span>
+      </button>
+
+      <button class="gift-option" data-go="cakeScreen">
+        <span class="gift-icon cake-icon">🍰</span>
+        <span>Cake</span>
+      </button>
+    </div>
+
+    <div class="extra-menu">
+      <button class="small-nav" data-go="memoriesScreen">Memories</button>
+      <button class="small-nav" data-go="musicScreen">Music</button>
+      <button class="small-nav" data-go="finalScreen">Final</button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. SECCIÓN MESSAGE
+  ========================================================== -->
+  <section id="messageScreen" class="screen wine-screen decorated-screen">
+    <button class="back-btn" data-go="menuScreen">← Back</button>
+
+    <div class="message-layout">
+      <div class="open-envelope-bg" aria-hidden="true"></div>
+
+      <article class="paper-letter">
+        <h2 class="letter-title">For you</h2>
+        <p id="birthdayMessage">
+          [change the message] Happy birthday! Wishing you a day filled with laughter, good vibes,
+          and all the little things that make you genuinely happy. I hope today reminds you how
+          special you are, how much light you bring into the lives of the people around you, and
+          how many beautiful moments are still waiting for you.
+        </p>
+        <p>
+          May this new year of your life bring peace to your heart, courage for your dreams, and
+          reasons to smile even on ordinary days. You deserve love that feels safe, joy that feels
+          endless, and memories that stay warm forever.
+        </p>
+        <p class="letter-sign">With love, always ♥</p>
+      </article>
+
+      <aside class="photo-strip" id="messagePhotoStrip" aria-label="Photo strip"></aside>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. SECCIÓN FLOWER
+  ========================================================== -->
+  <section id="flowerScreen" class="screen wine-screen flower-screen">
+    <button class="back-btn" data-go="menuScreen">← Back</button>
+
+    <div class="flower-content">
+      <div class="peony-bouquet" id="peonyBouquet" aria-label="Peony bouquet">
+        <div class="peony-stems">
+          <span class="stem stem-one"></span>
+          <span class="stem stem-two"></span>
+          <span class="stem stem-three"></span>
+          <span class="leaf leaf-one"></span>
+          <span class="leaf leaf-two"></span>
+          <span class="leaf leaf-three"></span>
+        </div>
+
+        <div class="peony peony-one">
+          <span class="petal petal-1"></span>
+          <span class="petal petal-2"></span>
+          <span class="petal petal-3"></span>
+          <span class="petal petal-4"></span>
+          <span class="petal petal-5"></span>
+          <span class="petal petal-6"></span>
+          <span class="petal petal-7"></span>
+          <span class="petal petal-8"></span>
+          <span class="peony-core"></span>
+        </div>
+
+        <div class="peony peony-two">
+          <span class="petal petal-1"></span>
+          <span class="petal petal-2"></span>
+          <span class="petal petal-3"></span>
+          <span class="petal petal-4"></span>
+          <span class="petal petal-5"></span>
+          <span class="petal petal-6"></span>
+          <span class="petal petal-7"></span>
+          <span class="petal petal-8"></span>
+          <span class="peony-core"></span>
+        </div>
+
+        <div class="peony peony-three">
+          <span class="petal petal-1"></span>
+          <span class="petal petal-2"></span>
+          <span class="petal petal-3"></span>
+          <span class="petal petal-4"></span>
+          <span class="petal petal-5"></span>
+          <span class="petal petal-6"></span>
+          <span class="petal petal-7"></span>
+          <span class="petal petal-8"></span>
+          <span class="peony-core"></span>
+        </div>
+
+        <div class="bouquet-wrap">
+          <span class="wrap-left"></span>
+          <span class="wrap-right"></span>
+          <span class="peony-ribbon">♥</span>
+        </div>
+      </div>
+
+      <h2 class="script-title">Peonies</h2>
+      <p class="soft-subtitle">A bouquet just for you</p>
+
+      <div class="affirmations" id="affirmations"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. SECCIÓN CAKE
+  ========================================================== -->
+  <section id="cakeScreen" class="screen wine-screen cake-screen">
+    <button class="back-btn" data-go="menuScreen">← Back</button>
+
+    <div class="cake-content">
+      <h2 class="script-title">Make a wish!</h2>
+
+      <button class="cake-area" id="cakeButton" aria-label="Make a wish with the birthday cake">
+        <div class="cake-plate"></div>
+        <div class="cake">
+          <div class="candle candle-one"><span class="flame"></span></div>
+          <div class="candle candle-two"><span class="flame"></span></div>
+          <div class="candle candle-three"><span class="flame"></span></div>
+          <div class="cake-top"></div>
+          <div class="cake-layer"></div>
+          <div class="cake-base"></div>
+        </div>
+      </button>
+
+      <p id="wishMessage" class="wish-message">Click the cake or a candle ✨</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. SECCIÓN DE RECUERDOS
+  ========================================================== -->
+  <section id="memoriesScreen" class="screen memories-screen">
+    <button class="back-btn dark-back" data-go="menuScreen">← Back</button>
+
+    <div class="picnic-texture"></div>
+    <div class="memory-board">
+      <h2 class="script-title memory-title">Our little memories</h2>
+      <p class="memory-subtitle">Click a photo to open it</p>
+
+      <div class="vinyl-small" aria-hidden="true"></div>
+      <div class="paper-cut paper-one">love note</div>
+      <div class="paper-cut paper-two">forever</div>
+
+      <div class="polaroid-collage" id="polaroidCollage"></div>
+      <div class="vertical-memory-carousel" aria-label="Vertical memories carousel">
+        <div class="carousel-title">more memories</div>
+        <div class="vertical-film" id="verticalFilm"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal para fotos -->
+  <div id="photoModal" class="modal" aria-hidden="true">
+    <button class="modal-close" id="closeModal" aria-label="Close photo modal">×</button>
+    <img id="modalImage" src="" alt="Selected memory" />
+  </div>
+
+  <!-- =========================================================
+       8. SECCIÓN DE MÚSICA
+  ========================================================== -->
+  <section id="musicScreen" class="screen wine-screen music-screen">
+    <button class="back-btn" data-go="menuScreen">← Back</button>
+
+    <div class="music-card">
+      <h2 class="script-title">This song reminds me of you</h2>
+
+      <div class="music-layout">
+        <div class="album-cover" id="albumCover">
+          <span>Song Cover</span>
+        </div>
+
+        <div class="vinyl-player">
+          <div class="vinyl-record" id="vinylRecord">
+            <div class="vinyl-center"></div>
+          </div>
+          <button class="play-btn" id="playPauseBtn">Play</button>
+        </div>
+      </div>
+
+      <audio id="birthdayAudio" preload="metadata">
+        <source src="music/song.mp3" type="audio/mpeg" />
+      </audio>
+
+      <p class="audio-note">Place your audio file in <strong>music/song.mp3</strong></p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       9. PANTALLA FINAL
+  ========================================================== -->
+  <section id="finalScreen" class="screen final-screen photo-bg">
+    <div class="overlay soft-red-overlay"></div>
+
+    <div class="final-content">
+      <h2 class="hero-title">Happy Birthday <span data-person-name>Name</span>!</h2>
+      <p>
+        I hope this little gift made you smile. You deserve all the beautiful things in the world.
+      </p>
+      <button class="text-button" data-go="startScreen">Open again</button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
